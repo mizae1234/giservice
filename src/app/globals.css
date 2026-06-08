@@ -1,26 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Noto Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --color-brand-primary: #06b6d4;      /* Turquoise / Cyan */
+  --color-brand-primary-hover: #0891b2;
+  --color-brand-secondary: #1f2937;    /* Charcoal */
+  --color-brand-success: #10b981;
+  --color-brand-warning: #f59e0b;
+  --color-brand-info: #3b82f6;
+  --color-brand-danger: #ef4444;
+  
+  /* Soft Status Colors */
+  --color-status-wait-bg: #fef2f2;
+  --color-status-wait-text: #dc2626;
+  --color-status-wait-border: #fecaca;
+
+  --color-status-repair-bg: #fff5f5;
+  --color-status-repair-text: #e53e3e;
+  --color-status-repair-border: #fed7d7;
+
+  --color-status-comp-bg: #fff5f5;
+  --color-status-comp-text: #e53e3e;
+  --color-status-comp-border: #fed7d7;
+
+  --color-status-wash-bg: #f0f9ff;
+  --color-status-wash-text: #0284c7;
+  --color-status-wash-border: #bae6fd;
+
+  --color-status-deliv-bg: #fffbeb;
+  --color-status-deliv-text: #d97706;
+  --color-status-deliv-border: #fde68a;
+
+  --color-status-done-bg: #f0fdf4;
+  --color-status-done-text: #16a34a;
+  --color-status-done-border: #bbf7d0;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f9fafb;
+  --foreground: #111827;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --input-bg: #ffffff;
+  --sidebar-bg: #1f2937;
+  --sidebar-text: #f9fafb;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+.dark {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card-bg: #1e293b;
+  --card-border: #334155;
+  --input-bg: #1e293b;
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #f8fafc;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Adjust status colors slightly for readability in dark mode */
+  --color-status-wait-bg: rgba(220, 38, 38, 0.15);
+  --color-status-wait-text: #fca5a5;
+  --color-status-wait-border: rgba(220, 38, 38, 0.3);
+
+  --color-status-repair-bg: rgba(229, 62, 62, 0.15);
+  --color-status-repair-text: #feb7b7;
+  --color-status-repair-border: rgba(229, 62, 62, 0.3);
+
+  --color-status-comp-bg: rgba(229, 62, 62, 0.15);
+  --color-status-comp-text: #feb7b7;
+  --color-status-comp-border: rgba(229, 62, 62, 0.3);
+
+  --color-status-wash-bg: rgba(2, 132, 199, 0.15);
+  --color-status-wash-text: #7dd3fc;
+  --color-status-wash-border: rgba(2, 132, 199, 0.3);
+
+  --color-status-deliv-bg: rgba(217, 119, 6, 0.15);
+  --color-status-deliv-text: #fde68a;
+  --color-status-deliv-border: rgba(217, 119, 6, 0.3);
+
+  --color-status-done-bg: rgba(22, 163, 74, 0.15);
+  --color-status-done-text: #86efac;
+  --color-status-done-border: rgba(22, 163, 74, 0.3);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Kanban board visual tweaks */
+.kanban-column {
+  min-height: calc(100vh - 280px);
+}
+
+/* Micro animations */
+.hover-scale {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+.hover-scale:hover {
+  transform: translateY(-2px);
 }

@@ -1,0 +1,96 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  SUPER_ADMIN
+  CENTER_ADMIN
+  STAFF
+}
+
+enum Status {
+  WAITING_FOR_REPAIR
+  REPAIRING
+  REPAIR_COMPLETED
+  CAR_WASH
+  WAITING_FOR_DELIVERY
+  DELIVERED
+}
+
+model ServiceCenter {
+  id        String       @id @default(uuid())
+  name      String
+  code      String       @unique
+  address   String
+  phone     String
+  active    Boolean      @default(true)
+  users     User[]
+  jobs      ServiceJob[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model User {
+  id              String         @id @default(uuid())
+  name            String
+  email           String         @unique
+  passwordHash    String
+  role            Role
+  serviceCenterId String?
+  serviceCenter   ServiceCenter? @relation(fields: [serviceCenterId], references: [id], onDelete: SetNull)
+  active          Boolean        @default(true)
+  assignedJobs    ServiceJob[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model ServiceJob {
+  id              String       @id @default(uuid())
+  trackingCode    String       @unique
+  serviceCenterId String
+  serviceCenter   ServiceCenter @relation(fields: [serviceCenterId], references: [id], onDelete: Cascade)
+  plateNumber     String
+  plateProvince   String
+  customerName    String
+  customerPhone   String
+  carModel        String
+  carColor        String?
+  vinNo           String?
+  serviceType     String
+  claimNo         String?
+  policyNo        String?
+  currentStatus   Status       @default(WAITING_FOR_REPAIR)
+  receivedAt      DateTime     @default(now())
+  completedAt     DateTime?
+  deliveredAt     DateTime?
+  assignedStaffId String?
+  assignedStaff   User?        @relation(fields: [assignedStaffId], references: [id], onDelete: SetNull)
+  note            String?
+  images          JobImage[]
+  statusLogs      StatusLog[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+model StatusLog {
+  id           String     @id @default(uuid())
+  serviceJobId String
+  serviceJob   ServiceJob @relation(fields: [serviceJobId], references: [id], onDelete: Cascade)
+  oldStatus    Status
+  newStatus    Status
+  note         String?
+  updatedBy    String
+  createdAt    DateTime   @default(now())
+}
+
+model JobImage {
+  id           String     @id @default(uuid())
+  serviceJobId String
+  serviceJob   ServiceJob @relation(fields: [serviceJobId], references: [id], onDelete: Cascade)
+  imageUrl     String
+  createdAt    DateTime   @default(now())
+}

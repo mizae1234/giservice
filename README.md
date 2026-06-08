@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gold Integrate Service Kanban Portal
 
-## Getting Started
+ระบบบริหารงานรับรถเข้าซ่อมบำรุงและติดตามสถานะงานศูนย์บริการรถยนต์ **Gold Integrate** สำหรับผู้ดูแลระบบสูงสุด (SUPER_ADMIN) ผู้จัดการสาขา (CENTER_ADMIN) พนักงาน (STAFF) และหน้าติดตามสถานะสาธารณะสำหรับลูกค้า (Public Tracking Portal)
 
-First, run the development server:
+---
 
+## 🛠️ เทคโนโลยีหลักที่เลือกใช้ (Technology Stack)
+
+*   **เฟรมเวิร์ก:** Next.js 15 (App Router, React 19)
+*   **ภาษา:** TypeScript
+*   **สไตล์ลิ่ง:** Tailwind CSS (v4)
+*   **ฐานข้อมูล:** PostgreSQL
+*   **ORM:** Prisma ORM
+*   **การยืนยันตัวตน:** NextAuth.js (Credentials Provider)
+*   **การจัดการสถานะและแคช:** TanStack Query (React Query)
+*   **Client State:** Zustand
+*   **Drag & Drop:** dnd-kit
+*   **การตรวจสอบข้อมูล:** Zod Validation
+*   **การแจ้งเตือน:** React Hot Toast
+
+---
+
+## 📋 ข้อมูลผู้ใช้งานทดสอบระบบ (Seeded User Credentials)
+
+หลังจากรันสคริปต์สำหรับการจำลองข้อมูล (Seed) จะมีบัญชีทดสอบดังนี้ (รหัสผ่านใช้เหมือนกันทั้งหมดคือ `password123`):
+
+| บทบาท (Role) | อีเมลสำหรับเข้าสู่ระบบ (Email) | สิทธิ์การใช้งาน (Scope) |
+| :--- | :--- | :--- |
+| **SUPER_ADMIN** | `superadmin@goldintegrate.com` | เห็นข้อมูลทุกสาขา, จัดการพนักงาน, จัดการสาขา, สรุปแดชบอร์ด |
+| **CENTER_ADMIN (กทม.)** | `centeradmin1@goldintegrate.com` | เห็นเฉพาะสาขากรุงเทพฯ, จัดการพนักงานในสาขา, แก้ไขงานในสาขา |
+| **CENTER_ADMIN (ชลบุรี)** | `centeradmin2@goldintegrate.com` | เห็นเฉพาะสาขาชลบุรี, จัดการพนักงานในสาขา, แก้ไขงานในสาขา |
+| **STAFF (กทม.)** | `staff1@goldintegrate.com` | เห็นเฉพาะสาขากรุงเทพฯ, ลงทะเบียนรับรถใหม่, อัปเดตและย้ายบอร์ด |
+| **STAFF (ชลบุรี)** | `staff2@goldintegrate.com` | เห็นเฉพาะสาขาชลบุรี, ลงทะเบียนรับรถใหม่, อัปเดตและย้ายบอร์ด |
+
+---
+
+## 🚀 ขั้นตอนการติดตั้งและทดสอบระบบบนเครื่องโลคอล (Local Setup)
+
+### 1. ติดตั้ง Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. กำหนดค่าตัวแปรระบบ (Environment Variables)
+แก้ไขไฟล์ `.env` ในโฟลเดอร์หลัก เพื่อกรอก URL ของฐานข้อมูล PostgreSQL และรหัสคีย์ความปลอดภัย:
+```env
+DATABASE_URL="postgresql://[username]:[password]@[host]:[port]/[database]?schema=public"
+NEXTAUTH_SECRET="a8f4cde87612f009cb7b77f98e6c7102e3b6a9c1d0f5e4b3c2"
+NEXTAUTH_URL="http://localhost:3000"
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. รันการย้ายโครงสร้างฐานข้อมูล (Prisma Migration)
+```bash
+npx prisma migrate dev --name init
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. จำลองข้อมูลเริ่มต้นในระบบ (Database Seeding)
+ระบบจะทำการสร้างข้อมูลสาขาเริ่มต้น 3 สาขา, บัญชีจำลอง 5 บัญชี และประวัติงานซ่อมกว่า 20 รายการ:
+```bash
+npx prisma db seed
+```
+*(ระบบทำงานร่วมกับ `tsx` เพื่อเรียกใช้ `prisma/seed.ts` ทันที)*
 
-## Learn More
+### 5. สตาร์ทโปรแกรมเพื่อพัฒนา (Development Server)
+```bash
+npm run dev
+```
+เปิดบราวเซอร์เพื่อรับชมผลงานที่: [http://localhost:3000](http://localhost:3000)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📦 การนำไปใช้บนโพรดักชัน (Production Deployment)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### การคอมไพล์โปรแกรม
+ก่อนทำการขึ้นเซิร์ฟเวอร์โฮสต์ รันการตรวจสอบ Type-safe และสร้าง Bundle ของโพรดักชัน:
+```bash
+npm run build
+```
 
-## Deploy on Vercel
+สตาร์ทเพื่อให้บริการ:
+```bash
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### การตั้งค่าโฟลเดอร์สำหรับเก็บภาพ
+ระบบใช้โลคอลอัปโหลดรูปภาพที่อัพเดทใหม่ไว้ใต้โฟลเดอร์ `/public/uploads` ในเซิร์ฟเวอร์ ดังนั้น ตรวจสอบให้มั่นใจว่าโฟลเดอร์มีสิทธิ์เขียนไฟล์ (Write Permission) หรือกำหนด volume mapping หากใช้งาน Docker
